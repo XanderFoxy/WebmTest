@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WebM Test - Transparenz prüfen</title>
   <style>
-    .slice-container {
+    .SliceContainer {
       position: relative;
       width: 296px;
       height: 128px;
       overflow: hidden;
       cursor: pointer;
       display: inline-block;
-      background-color: #ff00ff; /* Transparenz-Test */
+      background-color: #ff00ff;
     }
 
-    .slice-video {
+    .SliceVideo {
       position: absolute;
       top: 0;
       left: 0;
@@ -23,17 +23,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .slice-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-      pointer-events: none;
     }
 
     body {
@@ -49,36 +38,31 @@
   </style>
 </head>
 <body>
-  <div class="slice-container" id="slice">
-    <video class="slice-video" id="sliceVideo" preload="auto" muted playsinline>
-      <source src="https://xanderfoxy.github.io/WebMTest/deinVideo.webm" type="video/webm">
+  <div class="SliceContainer" id="SliceContainer">
+    <video class="SliceVideo" id="SliceVideo" preload="auto" muted playsinline>
+      <source src="https://xanderfoxy.github.io/WebMTest/Slice11.webm" type="video/webm">
       Dein Browser unterstützt dieses Videoformat nicht.
     </video>
-    <img src="https://xanderfoxy.github.io/WebMTest/11.gif" alt="Overlay" class="slice-overlay" id="sliceOverlay">
   </div>
 
   <script>
-    const slice = document.getElementById('slice');
-    const video = document.getElementById('sliceVideo');
-    const overlay = document.getElementById('sliceOverlay');
+    const SliceContainer = document.getElementById('SliceContainer');
+    const SliceVideo = document.getElementById('SliceVideo');
 
-    video.pause();
-    overlay.style.display = 'block';
+    SliceVideo.pause();
 
-    slice.addEventListener('click', () => {
-      if (video.paused) {
-        video.play();
-        overlay.style.display = 'none';
+    SliceContainer.addEventListener('click', () => {
+      if (SliceVideo.paused) {
+        SliceVideo.play();
       } else {
-        video.pause();
-        overlay.style.display = 'block';
+        SliceVideo.pause();
       }
     });
 
-    video.addEventListener('loadedmetadata', () => {
-      console.log("Video Breite:", video.videoWidth, "px");
-      console.log("Video Höhe:", video.videoHeight, "px");
-      console.log("Seitenverhältnis:", (video.videoWidth / video.videoHeight).toFixed(4));
+    SliceVideo.addEventListener('loadedmetadata', () => {
+      console.log("Video Breite:", SliceVideo.videoWidth, "px");
+      console.log("Video Höhe:", SliceVideo.videoHeight, "px");
+      console.log("Seitenverhältnis:", (SliceVideo.videoWidth / SliceVideo.videoHeight).toFixed(4));
     });
   </script>
 </body>
