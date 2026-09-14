@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Subtraktiver Synthesizer mit C++-Kern in WebAssembly - derselbe Kern laeuft spaeter nativ auf iOS.">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>DaXFoXe Synth</title>
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio darf erst nach einer Nutzeraktion starten (Vorgabe aller mobilen
+       Browser). Dieser Dialog ist genau diese Aktion. -->
+  <div class="gate" id="gate">
+    <img src="assets/logo.jpg" alt="">
+    <h2>DaXFoXe Synth</h2>
+    <p>
+      Subtraktiver Synthesizer. Der Klang wird von einem C++-Kern in
+      WebAssembly berechnet - demselben Kern, der spaeter nativ auf dem iPhone
+      laeuft.
+    </p>
+    <button class="primary" id="startBtn" type="button">Starten</button>
+    <p id="gateError" style="color:var(--accent)"></p>
+  </div>
+
+  <header>
+    <img class="logo" src="assets/logo.jpg" alt="DaXFoXe">
+    <div class="title">
+      <h1>Synth</h1>
+      <p>C++ / WebAssembly / AudioWorklet</p>
+    </div>
+    <div class="readout">
+      <div class="lat">Latenz<b id="lat">--</b></div>
+      <div class="lat">Rate<b id="sr">--</b></div>
+      <div>Stimmen<b id="voices">00</b></div>
+      <div class="meter" title="Ausgangspegel"><i id="meterFill"></i></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="module wide">
+      <h3>Presets</h3>
+      <div class="presets" id="presets"></div>
+    </section>
+    <div id="modules" style="display:contents"></div>
+  </main>
+
+  <div class="keyboard-wrap">
+    <div class="keyboard-bar">
+      <span class="hint" id="hint">Tasten A&ndash;L spielen &middot; Z / X Oktave &middot; Regler ziehen, Doppelklick = Standard</span>
+      <button type="button" id="octDown" aria-label="Oktave tiefer">&minus;</button>
+      <span class="readout"><b id="octLabel">+0</b></span>
+      <button type="button" id="octUp" aria-label="Oktave hoeher">+</button>
+      <button type="button" id="panicBtn">Panic</button>
+    </div>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

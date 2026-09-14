@@ -1,0 +1,12 @@
+# Erzeugtes und Lokales
+*.o
+*.dSYM/
+/build/
+/ios/Synth.xcodeproj/
+/ios/*.xcworkspace/
+/ios/DerivedData/
+.DS_Store
+
+# Testausgaben
+/out.wav
+/*.f32

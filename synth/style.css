@@ -1,0 +1,328 @@
+/* style.css - Schwarz, Weiss, ein Rot. Die Gestaltung folgt dem Logo:
+   flaechig, kontraststark, keine Verlaeufe, keine Schatten. Farbe wird nur
+   dort eingesetzt, wo sie etwas bedeutet - aktiver Wert, gedrueckte Taste,
+   Pegel. */
+
+:root {
+  --bg: #000;
+  --panel: #0b0b0b;
+  --line: #242424;
+  --line-strong: #3a3a3a;
+  --fg: #fff;
+  --muted: #7b7b7b;
+  --accent: #c0271b;
+  --accent-dim: #5e1b15;
+  --radius: 2px;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Das Keyboard klebt unten; der Rest scrollt darueber. */
+}
+
+/* ------------------------------------------------------------------ Kopf */
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  object-fit: contain;
+  display: block;
+}
+
+.title { flex: 1; min-width: 0; }
+
+.title h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.title p {
+  margin: 2px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.readout {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.readout b {
+  display: block;
+  color: var(--fg);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  width: 4px;
+  height: 34px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.meter i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  height: 0;
+  transition: height 60ms linear;
+}
+
+/* --------------------------------------------------------------- Knoepfe */
+button {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 90ms, border-color 90ms, color 90ms;
+}
+
+button:hover { border-color: var(--fg); }
+button.primary { background: var(--accent); border-color: var(--accent); }
+button.primary:hover { background: #d92c1e; border-color: #d92c1e; }
+button.active { background: var(--fg); color: #000; border-color: var(--fg); }
+
+/* ------------------------------------------------------------ Startdialog */
+.gate {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  z-index: 100;
+  padding: 24px;
+  text-align: center;
+}
+
+.gate img { width: 140px; height: 140px; object-fit: contain; }
+.gate h2 { margin: 0; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 800; }
+.gate p { margin: 0; max-width: 340px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.gate button { font-size: 12px; padding: 14px 34px; letter-spacing: 0.24em; }
+.gate[hidden] { display: none; }
+
+/* ----------------------------------------------------------------- Raster */
+main {
+  flex: 1;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.module {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.module h3 {
+  margin: 0 0 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 10px 6px;
+  align-content: start;
+}
+
+/* ------------------------------------------------------------------ Regler */
+.knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  touch-action: none;
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.knob svg { display: block; width: 46px; height: 46px; overflow: visible; }
+.knob .track { stroke: var(--line-strong); }
+.knob .fill { stroke: var(--accent); transition: stroke 120ms; }
+.knob.center .fill { stroke: var(--fg); }
+.knob:focus-visible { outline: none; }
+.knob:focus-visible .track { stroke: var(--fg); }
+
+.knob .pointer { stroke: var(--fg); stroke-width: 2; }
+
+.knob label {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.knob output {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------- Umschalter */
+.choice { grid-column: 1 / -1; }
+
+.choice label {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.choice .options { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.choice button {
+  flex: 1 1 auto;
+  min-width: 48px;
+  padding: 7px 4px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  border-color: var(--line);
+}
+
+.choice button[aria-pressed="true"] {
+  background: var(--fg);
+  color: #000;
+  border-color: var(--fg);
+}
+
+/* -------------------------------------------------------------- Presets */
+.module.wide { grid-column: 1 / -1; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.presets button { flex: 1 1 120px; }
+
+/* -------------------------------------------------------------- Tastatur */
+.keyboard-wrap {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 8px 10px 10px;
+  z-index: 15;
+}
+
+.keyboard-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.keyboard-bar .hint {
+  flex: 1;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keys {
+  position: relative;
+  height: 128px;
+  touch-action: none;
+  user-select: none;
+}
+
+.key {
+  position: absolute;
+  bottom: 0;
+  border: 1px solid #000;
+  border-radius: 0 0 var(--radius) var(--radius);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: #999;
+}
+
+.key.white { background: #f2f2f2; height: 100%; z-index: 1; }
+.key.black { background: #101010; height: 62%; z-index: 2; border-color: #000; color: #555; }
+.key.white.on { background: var(--accent); color: #fff; }
+.key.black.on { background: var(--accent); color: #fff; }
+
+@media (max-width: 560px) {
+  main { padding: 10px; gap: 10px; grid-template-columns: 1fr; }
+  .keys { height: 104px; }
+  .title p { display: none; }
+  .readout .lat { display: none; }
+}

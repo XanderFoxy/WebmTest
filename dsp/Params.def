@@ -1,0 +1,60 @@
+// Params.def - EINZIGE Quelle der Wahrheit fuer alle Synth-Parameter.
+//
+// C++ (Params.h) baut daraus Enum + Tabelle, tools/gen_params.py erzeugt daraus
+// synth/params.js fuer die Web-UI. So koennen Kern und Oberflaeche nicht
+// auseinanderlaufen: ein Parameter wird genau hier einmal definiert.
+//
+// PARAM(ID, key, Label, min, max, default, curve, group)
+//   curve: CURVE_LIN | CURVE_EXP (logarithmisch, z.B. Hz/Zeit) | CURVE_STEP (ganzzahlig)
+
+PARAM(OSC1_WAVE,     "osc1Wave",    "Welle",       0.f,    3.f,     0.f,   CURVE_STEP, "Oszillator 1")
+PARAM(OSC1_OCTAVE,   "osc1Octave",  "Oktave",     -2.f,    2.f,     0.f,   CURVE_STEP, "Oszillator 1")
+PARAM(OSC1_SEMI,     "osc1Semi",    "Halbton",   -12.f,   12.f,     0.f,   CURVE_STEP, "Oszillator 1")
+PARAM(OSC1_FINE,     "osc1Fine",    "Fein",      -50.f,   50.f,     0.f,   CURVE_LIN,  "Oszillator 1")
+PARAM(OSC1_PW,       "osc1Pw",      "Pulsbreite", 0.05f,  0.95f,    0.5f,  CURVE_LIN,  "Oszillator 1")
+PARAM(OSC1_LEVEL,    "osc1Level",   "Pegel",       0.f,    1.f,     0.8f,  CURVE_LIN,  "Oszillator 1")
+
+PARAM(OSC2_WAVE,     "osc2Wave",    "Welle",       0.f,    3.f,     1.f,   CURVE_STEP, "Oszillator 2")
+PARAM(OSC2_OCTAVE,   "osc2Octave",  "Oktave",     -2.f,    2.f,     0.f,   CURVE_STEP, "Oszillator 2")
+PARAM(OSC2_SEMI,     "osc2Semi",    "Halbton",   -12.f,   12.f,     0.f,   CURVE_STEP, "Oszillator 2")
+PARAM(OSC2_FINE,     "osc2Fine",    "Fein",      -50.f,   50.f,     7.f,   CURVE_LIN,  "Oszillator 2")
+PARAM(OSC2_PW,       "osc2Pw",      "Pulsbreite", 0.05f,  0.95f,    0.5f,  CURVE_LIN,  "Oszillator 2")
+PARAM(OSC2_LEVEL,    "osc2Level",   "Pegel",       0.f,    1.f,     0.5f,  CURVE_LIN,  "Oszillator 2")
+
+PARAM(SUB_LEVEL,     "subLevel",    "Sub",         0.f,    1.f,     0.3f,  CURVE_LIN,  "Mixer")
+PARAM(NOISE_LEVEL,   "noiseLevel",  "Rauschen",    0.f,    1.f,     0.f,   CURVE_LIN,  "Mixer")
+
+PARAM(FILTER_CUTOFF, "cutoff",      "Cutoff",     20.f,20000.f,  1200.f,   CURVE_EXP,  "Filter")
+PARAM(FILTER_RESO,   "resonance",   "Resonanz",    0.f,    1.f,     0.35f, CURVE_LIN,  "Filter")
+PARAM(FILTER_DRIVE,  "filterDrive", "Drive",       0.f,    1.f,     0.2f,  CURVE_LIN,  "Filter")
+PARAM(FILTER_ENV,    "filterEnv",   "Env-Menge",  -1.f,    1.f,     0.45f, CURVE_LIN,  "Filter")
+PARAM(FILTER_KEY,    "filterKey",   "Key-Track",   0.f,    1.f,     0.3f,  CURVE_LIN,  "Filter")
+
+PARAM(FENV_ATTACK,   "fAttack",     "Attack",      0.001f,10.f,     0.005f,CURVE_EXP,  "Filter-Huellkurve")
+PARAM(FENV_DECAY,    "fDecay",      "Decay",       0.001f,10.f,     0.35f, CURVE_EXP,  "Filter-Huellkurve")
+PARAM(FENV_SUSTAIN,  "fSustain",    "Sustain",     0.f,    1.f,     0.15f, CURVE_LIN,  "Filter-Huellkurve")
+PARAM(FENV_RELEASE,  "fRelease",    "Release",     0.001f,10.f,     0.3f,  CURVE_EXP,  "Filter-Huellkurve")
+
+PARAM(AENV_ATTACK,   "aAttack",     "Attack",      0.001f,10.f,     0.004f,CURVE_EXP,  "Amp-Huellkurve")
+PARAM(AENV_DECAY,    "aDecay",      "Decay",       0.001f,10.f,     0.6f,  CURVE_EXP,  "Amp-Huellkurve")
+PARAM(AENV_SUSTAIN,  "aSustain",    "Sustain",     0.f,    1.f,     0.7f,  CURVE_LIN,  "Amp-Huellkurve")
+PARAM(AENV_RELEASE,  "aRelease",    "Release",     0.001f,10.f,     0.25f, CURVE_EXP,  "Amp-Huellkurve")
+
+PARAM(LFO_WAVE,      "lfoWave",     "Welle",       0.f,    3.f,     0.f,   CURVE_STEP, "LFO")
+PARAM(LFO_RATE,      "lfoRate",     "Rate",        0.01f, 30.f,     5.f,   CURVE_EXP,  "LFO")
+PARAM(LFO_PITCH,     "lfoPitch",    "-> Tonhoehe", 0.f,   12.f,     0.f,   CURVE_LIN,  "LFO")
+PARAM(LFO_CUTOFF,    "lfoCutoff",   "-> Cutoff",   0.f,    1.f,     0.f,   CURVE_LIN,  "LFO")
+PARAM(LFO_PW,        "lfoPw",       "-> Pulsbr.",  0.f,    1.f,     0.f,   CURVE_LIN,  "LFO")
+
+PARAM(GLIDE,         "glide",       "Glide",       0.f,    2.f,     0.f,   CURVE_LIN,  "Spiel")
+PARAM(MONO_MODE,     "monoMode",    "Modus",       0.f,    2.f,     0.f,   CURVE_STEP, "Spiel")
+PARAM(BEND_RANGE,    "bendRange",   "Bend",        0.f,   24.f,     2.f,   CURVE_STEP, "Spiel")
+PARAM(VEL_AMOUNT,    "velAmount",   "Velocity",    0.f,    1.f,     0.6f,  CURVE_LIN,  "Spiel")
+PARAM(STEREO_SPREAD, "spread",      "Stereo",      0.f,    1.f,     0.35f, CURVE_LIN,  "Spiel")
+
+PARAM(DELAY_TIME,    "delayTime",   "Zeit",        0.02f,  2.f,     0.28f, CURVE_EXP,  "Delay")
+PARAM(DELAY_FEEDBACK,"delayFeedback","Feedback",   0.f,   0.95f,    0.32f, CURVE_LIN,  "Delay")
+PARAM(DELAY_MIX,     "delayMix",    "Mix",         0.f,    1.f,     0.2f,  CURVE_LIN,  "Delay")
+
+PARAM(MASTER_DRIVE,  "masterDrive", "Drive",       0.f,    1.f,     0.15f, CURVE_LIN,  "Master")
+PARAM(MASTER_VOLUME, "volume",      "Lautstaerke", 0.f,    1.f,     0.7f,  CURVE_LIN,  "Master")

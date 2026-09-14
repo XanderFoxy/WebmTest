@@ -1,0 +1,44 @@
+# Prueft bei jeder Aenderung, dass der Klang stimmt - nicht nur, dass es baut.
+name: Synth
+
+on:
+  push:
+    paths: ['dsp/**', 'synth/**', 'tools/**', '.github/workflows/synth.yml']
+  pull_request:
+    paths: ['dsp/**', 'synth/**', 'tools/**', '.github/workflows/synth.yml']
+  workflow_dispatch:
+
+jobs:
+  dsp:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+
+      - name: Parameterlisten sind aktuell
+        # Faengt den haeufigsten Fehler ab: Params.def geaendert, aber die
+        # erzeugten Listen fuer Web und iOS nicht neu gebaut.
+        run: |
+          python3 tools/gen_params.py
+          git diff --exit-code synth/params.js ios/Synth/Params.swift
+
+      - name: DSP-Testsuite
+        run: |
+          g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra \
+            -o /tmp/test_dsp tools/test_dsp.cpp dsp/SynthApi.cpp
+          /tmp/test_dsp
+
+      - name: WebAssembly bauen
+        run: |
+          ./synth/build_wasm.sh
+          git diff --exit-code synth/synth.wasm \
+            || echo "Hinweis: synth.wasm weicht ab - bitte neu gebaut einchecken."
+
+      - name: WASM rechnet wie der native Build
+        run: |
+          g++ -std=c++17 -O2 -ffp-contract=off \
+            -o /tmp/render tools/render_wav.cpp dsp/SynthApi.cpp
+          /tmp/render /tmp/out.wav --raw /tmp/native.f32
+          node tools/verify_wasm.mjs /tmp/native.f32

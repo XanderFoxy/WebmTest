@@ -1,0 +1,56 @@
+# project.yml - Projektbeschreibung fuer XcodeGen.
+#
+# Eine .xcodeproj-Datei ist generierter, schlecht versionierbarer XML-Ballast.
+# XcodeGen erzeugt sie aus dieser Datei:
+#
+#   brew install xcodegen
+#   cd ios && xcodegen generate && open Synth.xcodeproj
+#
+# Wer XcodeGen nicht nutzen will, findet in README.md die Schritte, um das
+# Projekt von Hand in Xcode anzulegen - es sind sechs.
+
+name: Synth
+options:
+  bundleIdPrefix: com.daxfoxe
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    # Der DSP-Kern ist freistehend: keine Exceptions, kein RTTI. Das haelt ihn
+    # klein und echtzeittauglich - und identisch zum WebAssembly-Build.
+    GCC_ENABLE_CPP_EXCEPTIONS: NO
+    GCC_ENABLE_CPP_RTTI: NO
+    # Fused Multiply-Add abschalten: damit rechnet ARM bitgenau wie WASM und
+    # der x86-Testlauf. Siehe tools/verify_wasm.mjs.
+    OTHER_CPLUSPLUSFLAGS: "-ffp-contract=off"
+    SWIFT_OBJC_BRIDGING_HEADER: Synth/SynthBridge.h
+    HEADER_SEARCH_PATHS: "$(SRCROOT)/../dsp"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  Synth:
+    type: application
+    platform: iOS
+    sources:
+      - path: Synth
+      # Der C++-Kern liegt ausserhalb des iOS-Ordners und wird von hier
+      # mitkompiliert - dieselben Dateien, die auch der Web-Build benutzt.
+      - path: ../dsp/SynthApi.cpp
+        group: dsp
+      - path: ../dsp
+        group: dsp
+        buildPhase: none
+    info:
+      path: Synth/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daxfoxe.synth
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
